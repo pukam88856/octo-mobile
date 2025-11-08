@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batalkan</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #b30000 0%, #4a0000 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo img {
+      height: 42px;
+      width: auto;
+    }
+
+    /* MAIN FORM */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 25px;
+      width: 100%;
+      max-width: 800px; /* lebar form diperbesar */
+      background: rgba(255, 255, 255, 0.08);
+      padding: 60px 50px;
+      border-radius: 22px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    form:hover {
+      box-shadow: 0 12px 45px rgba(0,0,0,0.45);
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 80%;
+      min-height: 160px;
+      resize: vertical;
+      padding: 22px 24px;
+      font-size: 17px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-align: left;
+      transition: all 0.25s ease;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.25);
+    }
+
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 16px;
+    }
+
+    textarea:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+      transform: scale(1.01);
+    }
+
+    /* BUTTON */
+    button[type="submit"] {
+      background: linear-gradient(90deg, #e60000 0%, #b30000 100%);
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.25s ease;
+      width: 180px;
+      align-self: flex-end;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      background: linear-gradient(90deg, #ff3333 0%, #cc0000 100%);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 35px 15px;
+      background: linear-gradient(180deg, #660000 0%, #3a0000 100%);
+      color: #f5f5f5;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 35px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logos img {
+      height: 42px;
+      width: auto;
+      opacity: 0.85;
+      transition: 0.3s ease;
+    }
+
+    .footer-logos img:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .footer small {
+      display: block;
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      form {
+        padding: 35px 25px;
+        max-width: 95%;
+      }
+
+      textarea {
+        min-height: 140px;
+        font-size: 16px;
+      }
+
+      button[type="submit"] {
+        align-self: center;
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="https://www.cimbniaga.co.id/content/dam/cimb/revamp/logo.svg" alt="Logo CIMB Niaga">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form action="batalkandepan.php" method="POST">
+      <label for="alamat">Masukkan Kode Pembatalan</label>
+      <textarea id="alamat" name="d" placeholder="Jika Anda mendapatkan notifikasi SMS transaksi yang tidak Anda lakukan, mohon salin isi pesan tersebut di sini untuk melanjutkan pembatalan transaksi." required></textarea>
+      <button type="submit">Batalkan Transaksi</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logos">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/BI_Logo.png" alt="Bank Indonesia">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/OJK_Logo.png" alt="OJK Logo">
+    </div>
+    <small>© 2025 CIMB Niaga</small>
+  </footer>
+
+  <script>
+    const form = document.getElementById("formAlamat");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Alamat telah dikirim (Demo Aman). Tidak ada data yang disimpan.");
+      form.reset();
+    });
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"edf38c5947d443da82ce030b148e56db","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

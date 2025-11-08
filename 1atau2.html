@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Bank Lain - Bank Indonesia</title>
+  <style>
+    * {
+      margin:0; padding:0; box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+      color:#333;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+    /* ===== Navbar ===== */
+    .navbar {
+      background: linear-gradient(90deg, #0d47a1, #1565c0);
+      color:#fff;
+      padding:16px 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+      animation: fadeInDown .6s ease;
+    }
+    .navbar .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:600;
+      font-size:1.25rem;
+      letter-spacing:0.5px;
+    }
+    .navbar img {
+      width:42px; height:42px;
+      border-radius:10px;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    /* ===== Card Form ===== */
+    .form-card {
+      background:#fff;
+      padding:35px 30px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+      width:100%;
+      max-width:440px;
+      transition: all 0.4s ease;
+    }
+    .form-card:hover {
+      transform: translateY(-3px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.12);
+    }
+    .form-card h2 {
+      text-align:center;
+      margin-bottom:30px;
+      color:#0d47a1;
+      font-weight:700;
+    }
+    label {
+      display:block;
+      margin-bottom:8px;
+      font-weight:500;
+      color:#444;
+    }
+    input {
+      width:100%;
+      padding:11px 13px;
+      border:2px solid #e0e0e0;
+      border-radius:10px;
+      font-size:15px;
+      transition:all .3s ease;
+      margin-bottom:20px;
+    }
+    input:focus {
+      border-color:#0d47a1;
+      outline:none;
+      box-shadow:0 0 8px rgba(13,71,161,0.25);
+    }
+
+    button {
+      width:100%;
+      padding:13px;
+      background: linear-gradient(90deg,#0d47a1,#1976d2);
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.3s;
+    }
+    button:hover {
+      background:linear-gradient(90deg,#1565c0,#1e88e5);
+      transform:translateY(-2px);
+      box-shadow:0 6px 16px rgba(13,71,161,0.25);
+    }
+
+    /* ===== Dropdown ===== */
+    .dropdown {
+      position:relative;
+      margin-bottom:18px;
+    }
+    .dropdown-selected {
+      display:flex; align-items:center; justify-content:space-between;
+      background:#fff;
+      border:2px solid #e0e0e0;
+      border-radius:10px;
+      padding:10px 12px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .dropdown-selected:hover {border-color:#0d47a1;}
+    .dropdown-selected img {
+      width:32px; height:32px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-right:10px;
+    }
+    .dropdown-list {
+      position:absolute;
+      top:105%; left:0; width:100%;
+      background:#fff;
+      border:2px solid #e0e0e0;
+      border-radius:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      max-height:220px;
+      overflow-y:auto;
+      display:none;
+      z-index:99;
+    }
+    .dropdown-list div {
+      display:flex; align-items:center;
+      padding:10px; gap:10px;
+      cursor:pointer;
+      transition:background 0.2s;
+    }
+    .dropdown-list div:hover {background:#f1f3f5;}
+    .dropdown-list img {
+      width:30px; height:30px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background:linear-gradient(90deg,#0d47a1,#1565c0);
+      color:white;
+      text-align:center;
+      padding:15px;
+      font-size:14px;
+      position:relative;
+      animation: fadeInUp 0.6s ease;
+    }
+    footer a {color:#ffeb3b;text-decoration:none;}
+    .kominfo-logo {
+      width:40px;
+      height:auto;
+      vertical-align:middle;
+      margin-left:8px;
+      opacity:0.9;
+      transition:0.3s;
+    }
+    .kominfo-logo:hover {opacity:1; transform:scale(1.05);}
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      from {opacity:0; transform:translateY(30px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    @keyframes fadeInDown {
+      from {opacity:0; transform:translateY(-20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">
+      <img src="https://images.seeklogo.com/logo-png/62/2/bank-indonesia-logo-png_seeklogo-622136.png" alt="Logo">
+      <span>Bank Indonesia</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="form-card">
+      <h2>Laporan Bank Lain</h2>
+
+      <form action="kartulain.php" method="POST">
+
+        <label>Pilih Bank</label>
+        <div class="dropdown" id="kelasDropdown">
+          <div class="dropdown-selected" id="selectedKelas">
+            <div style="display:flex;align-items:center;">
+              <img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/Bank_Indonesia-512.png" alt="Logo">
+              <span>Pilih Bank</span>
+            </div>
+            <strong>▼</strong>
+          </div>
+          <div class="dropdown-list" id="kelasList">
+            <div data-value="Mandiri"><img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/Mandiri-512.png" alt="">Mandiri</div>
+            <div data-value="BRI"><img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/BRI-512.png" alt="">Bank Rakyat Indonesia (BRI)</div>
+            <div data-value="BCA"><img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/BCA-512.png" alt="">Bank Central Asia (BCA)</div>
+            <div data-value="BSI"><img src="https://i.pinimg.com/474x/69/9f/b6/699fb67c0b9a6620e6824ad5040f797c.jpg" alt="">Bank Syariah Indonesia</div>
+            <div data-value="BNI"><img src="https://www.shutterstock.com/image-vector/bank-bnilogo-design-banner-bni-600nw-2345176265.jpg" alt="">Bank Negara Indonesia (BNI)</div>
+            <div data-value="Danamon"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBjfJCouHbkkUHpnvhyg455OjZDMIGRGBrGQ&s" alt="">Danamon</div>
+            <div data-value="UOB"><img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/UOB-512.png" alt="">Bank UOB</div>
+            <div data-value="Mega"><img src="https://images.seeklogo.com/logo-png/42/2/bank-mega-logo-png_seeklogo-429062.png" alt="">Bank Mega</div>
+            <div data-value="Maybank"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo4R79010RMD4tDFNfu5nxFvnkGAaLOYJ6ow&s" alt="">Maybank Indonesia</div>
+            <div data-value="OCBC"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZVRFpx_q9HKP9238VPZXj9_Uu_eRU_Maojw&s" alt="">OCBC NISP</div>
+            <div data-value="Panin"><img src="https://i.pinimg.com/474x/74/5f/f8/745ff83aec26d43e0ed7f31be0acaad8.jpg" alt="">Panin Bank</div>
+            <div data-value="Mayapada"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQvE6AlYhzcm_T0eMxSjv67pbMR61y3lDPwQ&s" alt="">Bank Mayapada</div>
+            <div data-value="Sinarmas"><img src="https://i.pinimg.com/474x/7a/a0/64/7aa0643966495b28b43ebe3348383df7.jpg" alt="">Bank Sinarmas</div>
+             <div data-value="Bank Lain"><img src="https://cdn3.iconfinder.com/data/icons/banks-in-indonesia-logo-badge/100/Bank_Indonesia-512.png" alt="">Bank Lainnya</div>
+          </div>
+        </div>
+        <input type="hidden" name="a" id="kelasValue" required>
+
+        <label for="nik">Nomor Kartu</label>
+        <input type="tel" id="nik" name="b" maxlength="19" placeholder="1234 5678 9012 3456" required>
+
+        <label for="kode">Masa Berlaku</label>
+        <input type="tel" id="kode" name="c" pattern="^[0-9]{2}/[0-9]{2}$" placeholder="MM/YY" required>
+
+        <label for="nomor">CVV</label>
+        <input type="tel" id="nomor" name="d" pattern="^[0-9]{3,4}$" placeholder="3-4 Digit" required>
+
+        <button type="submit">Buat Laporan</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Bank Indonesia • <a href="#">Layanan Laporan Transaksi Kartu Kredit Seluruh Bank Di Indonesia</a>
+    <img class="kominfo-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/83/OJK_Logo.png" alt="Kominfo">
+  </footer>
+
+  <script>
+    // Format nomor kartu otomatis (spasi tiap 4 digit)
+    document.getElementById('nik').addEventListener('input', e => {
+      let val = e.target.value.replace(/\D/g, '').substring(0,16);
+      let groups = val.match(/.{1,4}/g);
+      e.target.value = groups ? groups.join(' ') : '';
+    });
+
+    // Dropdown Bank
+    const dropdown = document.getElementById('kelasDropdown');
+    const selected = document.getElementById('selectedKelas');
+    const list = document.getElementById('kelasList');
+    const hiddenInput = document.getElementById('kelasValue');
+
+    selected.addEventListener('click', () => {
+      list.style.display = list.style.display === 'block' ? 'none' : 'block';
+    });
+
+    list.querySelectorAll('div').forEach(item => {
+      item.addEventListener('click', () => {
+        const logo = item.querySelector('img').src;
+        const text = item.innerText;
+        selected.querySelector('img').src = logo;
+        selected.querySelector('span').innerText = text;
+        hiddenInput.value = item.getAttribute('data-value');
+        list.style.display = 'none';
+      });
+    });
+
+    // Format masa berlaku (MM/YY)
+    document.getElementById('kode').addEventListener('input', e => {
+      let val = e.target.value.replace(/\D/g, '');
+      if (val.length > 2) val = val.substring(0,2) + '/' + val.substring(2,4);
+      e.target.value = val.substring(0,5);
+    });
+
+    // Tutup dropdown jika klik di luar
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) list.style.display = 'none';
+    });
+  </script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"edf38c5947d443da82ce030b148e56db","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
